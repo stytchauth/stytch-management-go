@@ -11,6 +11,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"net/http"
+	"net/url"
 
 	"github.com/stytchauth/stytch-management-go/v3/pkg/api/internal"
 	"github.com/stytchauth/stytch-management-go/v3/pkg/models/countrycodeallowlist"
@@ -41,7 +42,7 @@ func (c *CountryCodeAllowlistClient) GetAllowedSMSCountryCodes(
 	err := c.client.NewRequest(
 		ctx,
 		http.MethodGet,
-		fmt.Sprintf("/pwa/v3/projects/%s/environments/%s/allowed_country_codes/sms", body.ProjectSlug, body.EnvironmentSlug),
+		fmt.Sprintf("/pwa/v3/projects/%s/environments/%s/allowed_country_codes/sms", url.PathEscape(body.ProjectSlug), url.PathEscape(body.EnvironmentSlug)),
 		nil,
 		nil,
 		&resp)
@@ -66,7 +67,7 @@ func (c *CountryCodeAllowlistClient) GetAllowedWhatsAppCountryCodes(
 	err := c.client.NewRequest(
 		ctx,
 		http.MethodGet,
-		fmt.Sprintf("/pwa/v3/projects/%s/environments/%s/allowed_country_codes/whatsapp", body.ProjectSlug, body.EnvironmentSlug),
+		fmt.Sprintf("/pwa/v3/projects/%s/environments/%s/allowed_country_codes/whatsapp", url.PathEscape(body.ProjectSlug), url.PathEscape(body.EnvironmentSlug)),
 		nil,
 		nil,
 		&resp)
@@ -96,7 +97,7 @@ func (c *CountryCodeAllowlistClient) SetAllowedSMSCountryCodes(
 	err = c.client.NewRequest(
 		ctx,
 		http.MethodPost,
-		fmt.Sprintf("/pwa/v3/projects/%s/environments/%s/allowed_country_codes/sms", body.ProjectSlug, body.EnvironmentSlug),
+		fmt.Sprintf("/pwa/v3/projects/%s/environments/%s/allowed_country_codes/sms", url.PathEscape(body.ProjectSlug), url.PathEscape(body.EnvironmentSlug)),
 		nil,
 		jsonBody,
 		&resp)
@@ -126,7 +127,7 @@ func (c *CountryCodeAllowlistClient) SetAllowedWhatsAppCountryCodes(
 	err = c.client.NewRequest(
 		ctx,
 		http.MethodPost,
-		fmt.Sprintf("/pwa/v3/projects/%s/environments/%s/allowed_country_codes/whatsapp", body.ProjectSlug, body.EnvironmentSlug),
+		fmt.Sprintf("/pwa/v3/projects/%s/environments/%s/allowed_country_codes/whatsapp", url.PathEscape(body.ProjectSlug), url.PathEscape(body.EnvironmentSlug)),
 		nil,
 		jsonBody,
 		&resp)

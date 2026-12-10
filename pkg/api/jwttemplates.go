@@ -11,6 +11,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"net/http"
+	"net/url"
 
 	"github.com/stytchauth/stytch-management-go/v3/pkg/api/internal"
 	"github.com/stytchauth/stytch-management-go/v3/pkg/models/jwttemplates"
@@ -44,7 +45,7 @@ func (c *JWTTemplatesClient) Get(
 	err := c.client.NewRequest(
 		ctx,
 		http.MethodGet,
-		fmt.Sprintf("/pwa/v3/projects/%s/environments/%s/jwt_templates/%s", body.ProjectSlug, body.EnvironmentSlug, body.JWTTemplateType),
+		fmt.Sprintf("/pwa/v3/projects/%s/environments/%s/jwt_templates/%s", url.PathEscape(body.ProjectSlug), url.PathEscape(body.EnvironmentSlug), url.PathEscape(string(body.JWTTemplateType))),
 		nil,
 		nil,
 		&resp)
@@ -77,7 +78,7 @@ func (c *JWTTemplatesClient) Set(
 	err = c.client.NewRequest(
 		ctx,
 		http.MethodPut,
-		fmt.Sprintf("/pwa/v3/projects/%s/environments/%s/jwt_templates/%s", body.ProjectSlug, body.EnvironmentSlug, body.JWTTemplateType),
+		fmt.Sprintf("/pwa/v3/projects/%s/environments/%s/jwt_templates/%s", url.PathEscape(body.ProjectSlug), url.PathEscape(body.EnvironmentSlug), url.PathEscape(string(body.JWTTemplateType))),
 		nil,
 		jsonBody,
 		&resp)

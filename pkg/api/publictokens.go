@@ -11,6 +11,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"net/http"
+	"net/url"
 
 	"github.com/stytchauth/stytch-management-go/v3/pkg/api/internal"
 	"github.com/stytchauth/stytch-management-go/v3/pkg/models/publictokens"
@@ -46,7 +47,7 @@ func (c *PublicTokensClient) Create(
 	err = c.client.NewRequest(
 		ctx,
 		http.MethodPost,
-		fmt.Sprintf("/pwa/v3/projects/%s/environments/%s/public_tokens", body.ProjectSlug, body.EnvironmentSlug),
+		fmt.Sprintf("/pwa/v3/projects/%s/environments/%s/public_tokens", url.PathEscape(body.ProjectSlug), url.PathEscape(body.EnvironmentSlug)),
 		nil,
 		jsonBody,
 		&resp)
@@ -74,7 +75,7 @@ func (c *PublicTokensClient) Delete(
 	err := c.client.NewRequest(
 		ctx,
 		http.MethodDelete,
-		fmt.Sprintf("/pwa/v3/projects/%s/environments/%s/public_tokens/%s", body.ProjectSlug, body.EnvironmentSlug, body.PublicToken),
+		fmt.Sprintf("/pwa/v3/projects/%s/environments/%s/public_tokens/%s", url.PathEscape(body.ProjectSlug), url.PathEscape(body.EnvironmentSlug), url.PathEscape(body.PublicToken)),
 		nil,
 		nil,
 		&resp)
@@ -102,7 +103,7 @@ func (c *PublicTokensClient) Get(
 	err := c.client.NewRequest(
 		ctx,
 		http.MethodGet,
-		fmt.Sprintf("/pwa/v3/projects/%s/environments/%s/public_tokens/%s", body.ProjectSlug, body.EnvironmentSlug, body.PublicToken),
+		fmt.Sprintf("/pwa/v3/projects/%s/environments/%s/public_tokens/%s", url.PathEscape(body.ProjectSlug), url.PathEscape(body.EnvironmentSlug), url.PathEscape(body.PublicToken)),
 		nil,
 		nil,
 		&resp)
@@ -127,7 +128,7 @@ func (c *PublicTokensClient) GetAll(
 	err := c.client.NewRequest(
 		ctx,
 		http.MethodGet,
-		fmt.Sprintf("/pwa/v3/projects/%s/environments/%s/public_tokens", body.ProjectSlug, body.EnvironmentSlug),
+		fmt.Sprintf("/pwa/v3/projects/%s/environments/%s/public_tokens", url.PathEscape(body.ProjectSlug), url.PathEscape(body.EnvironmentSlug)),
 		nil,
 		nil,
 		&resp)

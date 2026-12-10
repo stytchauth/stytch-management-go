@@ -11,6 +11,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"net/http"
+	"net/url"
 
 	"github.com/stytchauth/stytch-management-go/v3/pkg/api/internal"
 	"github.com/stytchauth/stytch-management-go/v3/pkg/models/projecttwilioapikeys"
@@ -47,7 +48,7 @@ func (c *ProjectTwilioAPIKeysClient) CreateTwilioAPIKey(
 	err = c.client.NewRequest(
 		ctx,
 		http.MethodPost,
-		fmt.Sprintf("/pwa/v3/projects/%s/environments/%s/twilio_api_key", body.ProjectSlug, body.EnvironmentSlug),
+		fmt.Sprintf("/pwa/v3/projects/%s/environments/%s/twilio_api_key", url.PathEscape(body.ProjectSlug), url.PathEscape(body.EnvironmentSlug)),
 		nil,
 		jsonBody,
 		&resp)
@@ -73,7 +74,7 @@ func (c *ProjectTwilioAPIKeysClient) GetTwilioAPIKey(
 	err := c.client.NewRequest(
 		ctx,
 		http.MethodGet,
-		fmt.Sprintf("/pwa/v3/projects/%s/environments/%s/twilio_api_key", body.ProjectSlug, body.EnvironmentSlug),
+		fmt.Sprintf("/pwa/v3/projects/%s/environments/%s/twilio_api_key", url.PathEscape(body.ProjectSlug), url.PathEscape(body.EnvironmentSlug)),
 		nil,
 		nil,
 		&resp)

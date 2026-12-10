@@ -11,6 +11,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"net/http"
+	"net/url"
 
 	"github.com/stytchauth/stytch-management-go/v3/pkg/api/internal"
 	"github.com/stytchauth/stytch-management-go/v3/pkg/models/eventlogstreaming"
@@ -46,7 +47,7 @@ func (c *EventLogStreamingClient) Create(
 	err = c.client.NewRequest(
 		ctx,
 		http.MethodPost,
-		fmt.Sprintf("/pwa/v3/projects/%s/environments/%s/event_log_streaming", body.ProjectSlug, body.EnvironmentSlug),
+		fmt.Sprintf("/pwa/v3/projects/%s/environments/%s/event_log_streaming", url.PathEscape(body.ProjectSlug), url.PathEscape(body.EnvironmentSlug)),
 		nil,
 		jsonBody,
 		&resp)
@@ -74,7 +75,7 @@ func (c *EventLogStreamingClient) Delete(
 	err := c.client.NewRequest(
 		ctx,
 		http.MethodDelete,
-		fmt.Sprintf("/pwa/v3/projects/%s/environments/%s/event_log_streaming/%s", body.ProjectSlug, body.EnvironmentSlug, body.DestinationType),
+		fmt.Sprintf("/pwa/v3/projects/%s/environments/%s/event_log_streaming/%s", url.PathEscape(body.ProjectSlug), url.PathEscape(body.EnvironmentSlug), url.PathEscape(string(body.DestinationType))),
 		nil,
 		nil,
 		&resp)
@@ -107,7 +108,7 @@ func (c *EventLogStreamingClient) Disable(
 	err = c.client.NewRequest(
 		ctx,
 		http.MethodPost,
-		fmt.Sprintf("/pwa/v3/projects/%s/environments/%s/event_log_streaming/%s/disable", body.ProjectSlug, body.EnvironmentSlug, body.DestinationType),
+		fmt.Sprintf("/pwa/v3/projects/%s/environments/%s/event_log_streaming/%s/disable", url.PathEscape(body.ProjectSlug), url.PathEscape(body.EnvironmentSlug), url.PathEscape(string(body.DestinationType))),
 		nil,
 		jsonBody,
 		&resp)
@@ -140,7 +141,7 @@ func (c *EventLogStreamingClient) Enable(
 	err = c.client.NewRequest(
 		ctx,
 		http.MethodPost,
-		fmt.Sprintf("/pwa/v3/projects/%s/environments/%s/event_log_streaming/%s/enable", body.ProjectSlug, body.EnvironmentSlug, body.DestinationType),
+		fmt.Sprintf("/pwa/v3/projects/%s/environments/%s/event_log_streaming/%s/enable", url.PathEscape(body.ProjectSlug), url.PathEscape(body.EnvironmentSlug), url.PathEscape(string(body.DestinationType))),
 		nil,
 		jsonBody,
 		&resp)
@@ -168,7 +169,7 @@ func (c *EventLogStreamingClient) Get(
 	err := c.client.NewRequest(
 		ctx,
 		http.MethodGet,
-		fmt.Sprintf("/pwa/v3/projects/%s/environments/%s/event_log_streaming/%s", body.ProjectSlug, body.EnvironmentSlug, body.DestinationType),
+		fmt.Sprintf("/pwa/v3/projects/%s/environments/%s/event_log_streaming/%s", url.PathEscape(body.ProjectSlug), url.PathEscape(body.EnvironmentSlug), url.PathEscape(string(body.DestinationType))),
 		nil,
 		nil,
 		&resp)
@@ -201,7 +202,7 @@ func (c *EventLogStreamingClient) Update(
 	err = c.client.NewRequest(
 		ctx,
 		http.MethodPut,
-		fmt.Sprintf("/pwa/v3/projects/%s/environments/%s/event_log_streaming/%s", body.ProjectSlug, body.EnvironmentSlug, body.DestinationType),
+		fmt.Sprintf("/pwa/v3/projects/%s/environments/%s/event_log_streaming/%s", url.PathEscape(body.ProjectSlug), url.PathEscape(body.EnvironmentSlug), url.PathEscape(string(body.DestinationType))),
 		nil,
 		jsonBody,
 		&resp)

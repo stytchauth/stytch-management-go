@@ -1,6 +1,7 @@
 package stytcherror
 
 import (
+	"errors"
 	"fmt"
 	"strings"
 )
@@ -35,3 +36,5 @@ func (e Error) Error() string {
 	}
 	return es.String()
 }
+
+var ErrInvalidRequestPath = errors.New("invalid request path")
