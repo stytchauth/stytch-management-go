@@ -80,6 +80,9 @@ func (c *Client) RawRequest(
 	if !strings.HasPrefix(path, "/") {
 		path = "/" + path
 	}
+	if err := ValidateRequestPath(path); err != nil {
+		return nil, err
+	}
 
 	path = c.baseURI + path
 

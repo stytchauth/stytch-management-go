@@ -11,6 +11,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"net/http"
+	"net/url"
 
 	"github.com/stytchauth/stytch-management-go/v3/pkg/api/internal"
 	"github.com/stytchauth/stytch-management-go/v3/pkg/models/projects"
@@ -62,7 +63,7 @@ func (c *ProjectsClient) Delete(
 	err := c.client.NewRequest(
 		ctx,
 		http.MethodDelete,
-		fmt.Sprintf("/pwa/v3/projects/%s", body.ProjectSlug),
+		fmt.Sprintf("/pwa/v3/projects/%s", url.PathEscape(body.ProjectSlug)),
 		nil,
 		nil,
 		&resp)
@@ -84,7 +85,7 @@ func (c *ProjectsClient) Get(
 	err := c.client.NewRequest(
 		ctx,
 		http.MethodGet,
-		fmt.Sprintf("/pwa/v3/projects/%s", body.ProjectSlug),
+		fmt.Sprintf("/pwa/v3/projects/%s", url.PathEscape(body.ProjectSlug)),
 		nil,
 		nil,
 		&resp)
@@ -130,7 +131,7 @@ func (c *ProjectsClient) Update(
 	err = c.client.NewRequest(
 		ctx,
 		http.MethodPatch,
-		fmt.Sprintf("/pwa/v3/projects/%s", body.ProjectSlug),
+		fmt.Sprintf("/pwa/v3/projects/%s", url.PathEscape(body.ProjectSlug)),
 		nil,
 		jsonBody,
 		&resp)

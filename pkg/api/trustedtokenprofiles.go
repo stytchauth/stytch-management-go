@@ -11,6 +11,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"net/http"
+	"net/url"
 
 	"github.com/stytchauth/stytch-management-go/v3/pkg/api/internal"
 	"github.com/stytchauth/stytch-management-go/v3/pkg/models/trustedtokenprofiles"
@@ -46,7 +47,7 @@ func (c *TrustedTokenProfilesClient) Create(
 	err = c.client.NewRequest(
 		ctx,
 		http.MethodPost,
-		fmt.Sprintf("/pwa/v3/projects/%s/environments/%s/trusted_token_profiles", body.ProjectSlug, body.EnvironmentSlug),
+		fmt.Sprintf("/pwa/v3/projects/%s/environments/%s/trusted_token_profiles", url.PathEscape(body.ProjectSlug), url.PathEscape(body.EnvironmentSlug)),
 		nil,
 		jsonBody,
 		&resp)
@@ -79,7 +80,7 @@ func (c *TrustedTokenProfilesClient) CreatePEMFile(
 	err = c.client.NewRequest(
 		ctx,
 		http.MethodPost,
-		fmt.Sprintf("/pwa/v3/projects/%s/environments/%s/trusted_token_profiles/%s/keys", body.ProjectSlug, body.EnvironmentSlug, body.ProfileID),
+		fmt.Sprintf("/pwa/v3/projects/%s/environments/%s/trusted_token_profiles/%s/keys", url.PathEscape(body.ProjectSlug), url.PathEscape(body.EnvironmentSlug), url.PathEscape(body.ProfileID)),
 		nil,
 		jsonBody,
 		&resp)
@@ -107,7 +108,7 @@ func (c *TrustedTokenProfilesClient) Delete(
 	err := c.client.NewRequest(
 		ctx,
 		http.MethodDelete,
-		fmt.Sprintf("/pwa/v3/projects/%s/environments/%s/trusted_token_profiles/%s", body.ProjectSlug, body.EnvironmentSlug, body.ProfileID),
+		fmt.Sprintf("/pwa/v3/projects/%s/environments/%s/trusted_token_profiles/%s", url.PathEscape(body.ProjectSlug), url.PathEscape(body.EnvironmentSlug), url.PathEscape(body.ProfileID)),
 		nil,
 		nil,
 		&resp)
@@ -138,7 +139,7 @@ func (c *TrustedTokenProfilesClient) DeletePEMFile(
 	err := c.client.NewRequest(
 		ctx,
 		http.MethodDelete,
-		fmt.Sprintf("/pwa/v3/projects/%s/environments/%s/trusted_token_profiles/%s/keys/%s", body.ProjectSlug, body.EnvironmentSlug, body.ProfileID, body.PEMFileID),
+		fmt.Sprintf("/pwa/v3/projects/%s/environments/%s/trusted_token_profiles/%s/keys/%s", url.PathEscape(body.ProjectSlug), url.PathEscape(body.EnvironmentSlug), url.PathEscape(body.ProfileID), url.PathEscape(body.PEMFileID)),
 		nil,
 		nil,
 		&resp)
@@ -166,7 +167,7 @@ func (c *TrustedTokenProfilesClient) Get(
 	err := c.client.NewRequest(
 		ctx,
 		http.MethodGet,
-		fmt.Sprintf("/pwa/v3/projects/%s/environments/%s/trusted_token_profiles/%s", body.ProjectSlug, body.EnvironmentSlug, body.ProfileID),
+		fmt.Sprintf("/pwa/v3/projects/%s/environments/%s/trusted_token_profiles/%s", url.PathEscape(body.ProjectSlug), url.PathEscape(body.EnvironmentSlug), url.PathEscape(body.ProfileID)),
 		nil,
 		nil,
 		&resp)
@@ -191,7 +192,7 @@ func (c *TrustedTokenProfilesClient) GetAll(
 	err := c.client.NewRequest(
 		ctx,
 		http.MethodGet,
-		fmt.Sprintf("/pwa/v3/projects/%s/environments/%s/trusted_token_profiles", body.ProjectSlug, body.EnvironmentSlug),
+		fmt.Sprintf("/pwa/v3/projects/%s/environments/%s/trusted_token_profiles", url.PathEscape(body.ProjectSlug), url.PathEscape(body.EnvironmentSlug)),
 		nil,
 		nil,
 		&resp)
@@ -222,7 +223,7 @@ func (c *TrustedTokenProfilesClient) GetPEMFile(
 	err := c.client.NewRequest(
 		ctx,
 		http.MethodGet,
-		fmt.Sprintf("/pwa/v3/projects/%s/environments/%s/trusted_token_profiles/%s/keys/%s", body.ProjectSlug, body.EnvironmentSlug, body.ProfileID, body.PEMFileID),
+		fmt.Sprintf("/pwa/v3/projects/%s/environments/%s/trusted_token_profiles/%s/keys/%s", url.PathEscape(body.ProjectSlug), url.PathEscape(body.EnvironmentSlug), url.PathEscape(body.ProfileID), url.PathEscape(body.PEMFileID)),
 		nil,
 		nil,
 		&resp)
@@ -255,7 +256,7 @@ func (c *TrustedTokenProfilesClient) Update(
 	err = c.client.NewRequest(
 		ctx,
 		http.MethodPatch,
-		fmt.Sprintf("/pwa/v3/projects/%s/environments/%s/trusted_token_profiles/%s", body.ProjectSlug, body.EnvironmentSlug, body.ProfileID),
+		fmt.Sprintf("/pwa/v3/projects/%s/environments/%s/trusted_token_profiles/%s", url.PathEscape(body.ProjectSlug), url.PathEscape(body.EnvironmentSlug), url.PathEscape(body.ProfileID)),
 		nil,
 		jsonBody,
 		&resp)

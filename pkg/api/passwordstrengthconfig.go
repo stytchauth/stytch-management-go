@@ -11,6 +11,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"net/http"
+	"net/url"
 
 	"github.com/stytchauth/stytch-management-go/v3/pkg/api/internal"
 	"github.com/stytchauth/stytch-management-go/v3/pkg/models/passwordstrengthconfig"
@@ -41,7 +42,7 @@ func (c *PasswordStrengthConfigClient) Get(
 	err := c.client.NewRequest(
 		ctx,
 		http.MethodGet,
-		fmt.Sprintf("/pwa/v3/projects/%s/environments/%s/password_strength_config", body.ProjectSlug, body.EnvironmentSlug),
+		fmt.Sprintf("/pwa/v3/projects/%s/environments/%s/password_strength_config", url.PathEscape(body.ProjectSlug), url.PathEscape(body.EnvironmentSlug)),
 		nil,
 		nil,
 		&resp)
@@ -71,7 +72,7 @@ func (c *PasswordStrengthConfigClient) Set(
 	err = c.client.NewRequest(
 		ctx,
 		http.MethodPut,
-		fmt.Sprintf("/pwa/v3/projects/%s/environments/%s/password_strength_config", body.ProjectSlug, body.EnvironmentSlug),
+		fmt.Sprintf("/pwa/v3/projects/%s/environments/%s/password_strength_config", url.PathEscape(body.ProjectSlug), url.PathEscape(body.EnvironmentSlug)),
 		nil,
 		jsonBody,
 		&resp)

@@ -11,6 +11,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"net/http"
+	"net/url"
 
 	"github.com/stytchauth/stytch-management-go/v3/pkg/api/internal"
 	"github.com/stytchauth/stytch-management-go/v3/pkg/models/secrets"
@@ -47,7 +48,7 @@ func (c *SecretsClient) Create(
 	err = c.client.NewRequest(
 		ctx,
 		http.MethodPost,
-		fmt.Sprintf("/pwa/v3/projects/%s/environments/%s/secrets", body.ProjectSlug, body.EnvironmentSlug),
+		fmt.Sprintf("/pwa/v3/projects/%s/environments/%s/secrets", url.PathEscape(body.ProjectSlug), url.PathEscape(body.EnvironmentSlug)),
 		nil,
 		jsonBody,
 		&resp)
@@ -75,7 +76,7 @@ func (c *SecretsClient) Delete(
 	err := c.client.NewRequest(
 		ctx,
 		http.MethodDelete,
-		fmt.Sprintf("/pwa/v3/projects/%s/environments/%s/secrets/%s", body.ProjectSlug, body.EnvironmentSlug, body.SecretID),
+		fmt.Sprintf("/pwa/v3/projects/%s/environments/%s/secrets/%s", url.PathEscape(body.ProjectSlug), url.PathEscape(body.EnvironmentSlug), url.PathEscape(body.SecretID)),
 		nil,
 		nil,
 		&resp)
@@ -103,7 +104,7 @@ func (c *SecretsClient) Get(
 	err := c.client.NewRequest(
 		ctx,
 		http.MethodGet,
-		fmt.Sprintf("/pwa/v3/projects/%s/environments/%s/secrets/%s", body.ProjectSlug, body.EnvironmentSlug, body.SecretID),
+		fmt.Sprintf("/pwa/v3/projects/%s/environments/%s/secrets/%s", url.PathEscape(body.ProjectSlug), url.PathEscape(body.EnvironmentSlug), url.PathEscape(body.SecretID)),
 		nil,
 		nil,
 		&resp)
@@ -128,7 +129,7 @@ func (c *SecretsClient) GetAll(
 	err := c.client.NewRequest(
 		ctx,
 		http.MethodGet,
-		fmt.Sprintf("/pwa/v3/projects/%s/environments/%s/secrets", body.ProjectSlug, body.EnvironmentSlug),
+		fmt.Sprintf("/pwa/v3/projects/%s/environments/%s/secrets", url.PathEscape(body.ProjectSlug), url.PathEscape(body.EnvironmentSlug)),
 		nil,
 		nil,
 		&resp)

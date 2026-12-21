@@ -11,6 +11,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"net/http"
+	"net/url"
 
 	"github.com/stytchauth/stytch-management-go/v3/pkg/api/internal"
 	"github.com/stytchauth/stytch-management-go/v3/pkg/models/environments"
@@ -43,7 +44,7 @@ func (c *EnvironmentsClient) Create(
 	err = c.client.NewRequest(
 		ctx,
 		http.MethodPost,
-		fmt.Sprintf("/pwa/v3/projects/%s/environments", body.ProjectSlug),
+		fmt.Sprintf("/pwa/v3/projects/%s/environments", url.PathEscape(body.ProjectSlug)),
 		nil,
 		jsonBody,
 		&resp)
@@ -68,7 +69,7 @@ func (c *EnvironmentsClient) Delete(
 	err := c.client.NewRequest(
 		ctx,
 		http.MethodDelete,
-		fmt.Sprintf("/pwa/v3/projects/%s/environments/%s", body.ProjectSlug, body.EnvironmentSlug),
+		fmt.Sprintf("/pwa/v3/projects/%s/environments/%s", url.PathEscape(body.ProjectSlug), url.PathEscape(body.EnvironmentSlug)),
 		nil,
 		nil,
 		&resp)
@@ -93,7 +94,7 @@ func (c *EnvironmentsClient) Get(
 	err := c.client.NewRequest(
 		ctx,
 		http.MethodGet,
-		fmt.Sprintf("/pwa/v3/projects/%s/environments/%s", body.ProjectSlug, body.EnvironmentSlug),
+		fmt.Sprintf("/pwa/v3/projects/%s/environments/%s", url.PathEscape(body.ProjectSlug), url.PathEscape(body.EnvironmentSlug)),
 		nil,
 		nil,
 		&resp)
@@ -115,7 +116,7 @@ func (c *EnvironmentsClient) GetAll(
 	err := c.client.NewRequest(
 		ctx,
 		http.MethodGet,
-		fmt.Sprintf("/pwa/v3/projects/%s/environments", body.ProjectSlug),
+		fmt.Sprintf("/pwa/v3/projects/%s/environments", url.PathEscape(body.ProjectSlug)),
 		nil,
 		nil,
 		&resp)
@@ -140,7 +141,7 @@ func (c *EnvironmentsClient) GetMetrics(
 	err := c.client.NewRequest(
 		ctx,
 		http.MethodGet,
-		fmt.Sprintf("/pwa/v3/projects/%s/environments/%s/metrics", body.ProjectSlug, body.EnvironmentSlug),
+		fmt.Sprintf("/pwa/v3/projects/%s/environments/%s/metrics", url.PathEscape(body.ProjectSlug), url.PathEscape(body.EnvironmentSlug)),
 		nil,
 		nil,
 		&resp)
@@ -170,7 +171,7 @@ func (c *EnvironmentsClient) Update(
 	err = c.client.NewRequest(
 		ctx,
 		http.MethodPatch,
-		fmt.Sprintf("/pwa/v3/projects/%s/environments/%s", body.ProjectSlug, body.EnvironmentSlug),
+		fmt.Sprintf("/pwa/v3/projects/%s/environments/%s", url.PathEscape(body.ProjectSlug), url.PathEscape(body.EnvironmentSlug)),
 		nil,
 		jsonBody,
 		&resp)
